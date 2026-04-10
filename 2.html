@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<style>
+		p {
+			color: red;
+			font-size: 20px;
+			font-family: Arial;
+		}
+
+		button {
+			font-size: 16px;
+			font-family: Arial;
+		}
+	</style>
+</head>
+
+<body>
+
+	<p id="text">Введите секунды</p>
+	<input id="inp">
+	<button id="btn">Старт</button>
+
+	<script>
+		let p = document.getElementById('text')
+		let inp = document.getElementById('inp')
+		let btn = document.getElementById('btn')
+		let int = null
+
+		btn.onclick = function () {
+			if (int) clearInterval(int)
+
+			let s = parseInt(inp.value)
+			if (s <= 0) return
+
+			p.textContent = s
+
+			int = setInterval(function () {
+				s--
+				p.textContent = s
+				if (s === 0) {
+					clearInterval(int)
+					p.textContent = 'Время вышло!'
+				}
+			}, 1000)
+		};
+	</script>
+
+</body>
+
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+</head>
+
+<body>
+	<script>
+		function sortByProperty(arr, prop) {
+			const newArr = [...arr]
+			for (let i = 0; i < newArr.length - 1; i++) {
+				for (let j = 0; j < newArr.length - i - 1; j++) {
+					if (newArr[j][prop] > newArr[j + 1][prop]) {
+						const temp = newArr[j]
+						newArr[j] = newArr[j + 1]
+						newArr[j + 1] = temp
+					}
+				}
+			}
+			return newArr
+		}
+
+		// Пример
+		const result = sortByProperty([
+			{ name: 'John', age: 25 },
+			{ name: 'Jane', age: 22 }
+		], 'age')
+		console.log(result);
+	</script>
+</body>
+
+</html>
